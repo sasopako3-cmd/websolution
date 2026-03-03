@@ -1,0 +1,295 @@
+/* ─── Admin Panel ─────────────────────────────────────────────────────── */
+:root {
+    --bg: #0a0a0c;
+    --surface: #111116;
+    --surface-2: #18181f;
+    --border: rgba(255, 255, 255, .08);
+    --red: #E13327;
+    --red-glow: rgba(225, 51, 39, .3);
+    --text: #f0f0f0;
+    --muted: #888;
+    --ok: #22c55e;
+    --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ─── Layout ───── */
+.admin-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 120px;
+}
+
+/* ─── Header ───── */
+.admin-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.admin-header h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -.02em;
+}
+
+.admin-header p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: .4rem;
+}
+
+/* ─── Card ────── */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+}
+
+/* ─── Field ────── */
+.field {
+    margin-bottom: 1.2rem;
+}
+
+.field label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .4rem;
+}
+
+input[type="text"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    font-family: inherit;
+    font-size: .95rem;
+    transition: border-color .2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+input[type="file"] {
+    padding: .6rem .8rem;
+    cursor: pointer;
+}
+
+/* ─── Toggle/checkbox row ─── */
+.toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.toggle-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--red);
+    cursor: pointer;
+}
+
+.toggle-row label {
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+/* ─── Grid helpers ─── */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+@media(max-width:640px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Project Items ─── */
+.project-item {
+    position: relative;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 10px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.project-item .remove-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(225, 51, 39, .1);
+    color: var(--red);
+    border: 1px solid rgba(225, 51, 39, .3);
+    border-radius: 8px;
+    padding: .35rem .9rem;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.project-item .remove-btn:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* ─── Image preview ─── */
+.img-preview {
+    max-width: 180px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: .6rem;
+    display: none;
+}
+
+/* ─── Buttons ─── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .9rem;
+    padding: .85rem 1.8rem;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: 0 6px 20px var(--red-glow);
+}
+
+.btn-primary:hover {
+    background: #b82519;
+    border-color: #b82519;
+    box-shadow: 0 10px 28px var(--red-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: rgba(255, 255, 255, .2);
+}
+
+.btn-outline:hover {
+    border-color: rgba(255, 255, 255, .5);
+    background: rgba(255, 255, 255, .04);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-small {
+    padding: .45rem 1rem;
+    font-size: .8rem;
+}
+
+/* ─── Status bar ─── */
+.status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10, 10, 12, .95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.status-bar .actions {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+}
+
+#statusMsg {
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+#statusMsg.ok {
+    color: var(--ok);
+}
+
+.back-link {
+    font-size: .82rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .5);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50px;
+    padding: .5rem 1rem;
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.back-link:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, .35);
+}

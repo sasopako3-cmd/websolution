@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — websolution</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrap">
+
+    <div class="admin-header">
+      <h1>⚡ Admin Panel</h1>
+      <p>Modifiez votre site en direct — les changements apparaissent immédiatement en ligne.</p>
+    </div>
+
+    <!-- SECTION 1: Brand Identity -->
+    <div class="card" id="card-brand">
+      <h2>1 · Identité de marque</h2>
+
+      <div class="field">
+        <label>Nom du site / de l'agence</label>
+        <input type="text" id="siteName" placeholder="websolution">
+      </div>
+
+      <div class="field">
+        <label>Logo (image — remplace le texte)</label>
+        <input type="file" id="logoUpload" accept="image/*">
+        <img id="logoPreview" class="img-preview">
+        <button type="button" class="btn btn-outline btn-small" id="removeLogoBtn"
+          style="display:none;margin-top:.6rem;">Supprimer le logo</button>
+      </div>
+
+      <div class="field">
+        <label>Slogan principal (hero) — ligne 1</label>
+        <input type="text" id="heroLine1" placeholder="VOTRE AGENCE PARTENAIRE POUR UNE">
+      </div>
+      <div class="field">
+        <label>Slogan principal (hero) — ligne 2 <em style="color:var(--red);">(en rouge)</em></label>
+        <input type="text" id="heroLine2" placeholder="CROISSANCE DIGITALE DURABLE">
+      </div>
+      <div class="field">
+        <label>Sous-titre hero</label>
+        <textarea id="heroDesc" rows="2" placeholder="Nous transformons vos idées en succès numérique..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Promo Banner -->
+    <div class="card" id="card-promo">
+      <h2>2 · Bannière Promo</h2>
+      <div class="toggle-row">
+        <input type="checkbox" id="promoEnabled">
+        <label for="promoEnabled">Activer la bannière promotionnelle en haut du site</label>
+      </div>
+      <div class="field">
+        <label>Texte de la promo</label>
+        <input type="text" id="promoText" placeholder="🚀 Offre spéciale : -20% sur tous les projets ce mois-ci !">
+      </div>
+      <div class="field">
+        <label>Lien de la promo (facultatif)</label>
+        <input type="text" id="promoLink" placeholder="#contact">
+      </div>
+    </div>
+
+    <!-- SECTION 3: Socials & Contact -->
+    <div class="card" id="card-socials">
+      <h2>3 · Réseaux sociaux &amp; Contact</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Numéro WhatsApp (sans +)</label>
+          <input type="text" id="whatsappNumber" placeholder="212717430045">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="text" id="emailAddr" placeholder="saad12eq@gmail.com">
+        </div>
+        <div class="field">
+          <label>Lien Instagram</label>
+          <input type="text" id="instaLink" placeholder="https://www.instagram.com/websolution0101">
+        </div>
+        <div class="field">
+          <label>Lien Facebook</label>
+          <input type="text" id="fbLink" placeholder="https://facebook.com/votrepagé">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Services/Tabs -->
+    <div class="card" id="card-services">
+      <h2>4 · Services (onglets)</h2>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.2rem;">Ces services apparaissent dans la section
+        avec les onglets verticaux. Modifiez les titres, descriptions et listes de fonctionnalités.</p>
+      <div id="servicesContainer"></div>
+    </div>
+
+    <!-- SECTION 5: Pricing -->
+    <div class="card" id="card-pricing">
+      <h2>5 · Tarifs (affichés dans les Services)</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Tarif — Communication Web</label>
+          <input type="text" id="price1" placeholder="À partir de 3 000 MAD">
+        </div>
+        <div class="field">
+          <label>Tarif — Création Sites Web</label>
+          <input type="text" id="price2" placeholder="À partir de 2 500 MAD">
+        </div>
+        <div class="field">
+          <label>Tarif — Réseaux Sociaux</label>
+          <input type="text" id="price3" placeholder="À partir de 1 500 MAD / mois">
+        </div>
+        <div class="field">
+          <label>Tarif — SEO &amp; SEA</label>
+          <input type="text" id="price4" placeholder="À partir de 2 000 MAD / mois">
+        </div>
+        <div class="field">
+          <label>Tarif — Design Graphique</label>
+          <input type="text" id="price5" placeholder="Sur devis">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Portfolio -->
+    <div class="card" id="card-portfolio">
+      <h2>6 · Portfolio &amp; Réalisations</h2>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.2rem;">Ajoutez des photos et descriptions de projets
+        réalisés pour vos clients.</p>
+      <div id="projectsContainer"></div>
+      <button type="button" class="btn btn-outline btn-full" id="addProjectBtn" style="margin-top:.5rem;">+ Ajouter un
+        projet</button>
+    </div>
+
+  </div><!-- /.admin-wrap -->
+
+  <!-- Sticky Footer Bar -->
+  <div class="status-bar">
+    <span id="statusMsg">Aucun changement enregistré.</span>
+    <div class="actions">
+      <a href="/index.html" target="_blank" class="back-link">🌍 Voir le site</a>
+      <button id="saveBtn" class="btn btn-primary">💾 Enregistrer tout</button>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>
